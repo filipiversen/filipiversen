@@ -65,6 +65,8 @@ export function mdxToMarkdown(source, canonical) {
           return [{ type: "paragraph", children: [{ type: "link", url: absolute(attr("src")), children: [text(attr("label") ?? "Video captions")] }] }];
         case "SignalDemo":
           return [{ type: "paragraph", children: [{ type: "link", url: canonical, children: [text("Open the interactive signal demo in the article")] }] }];
+        case "PumpkinHuntDemo":
+          return [{ type: "paragraph", children: [{ type: "link", url: canonical, children: [text("Open the interactive Pumpkin Hunt demo in the case study")] }] }];
         default: throw new Error(`Add a Markdown representation for <${node.name}> before publishing.`);
       }
     }

@@ -64,6 +64,14 @@ I owned product design and frontend engineering, working with a backend partner.
 
 **Released:** A live replacement for quoting, policy submission, and CRM. Claims stayed outside the scope.
 
+### [Pumpkin Hunt](https://www.filipiversen.com/projects/pumpkin-hunt)
+
+Turning each QR find into a collectible 3D pumpkin, and redemption into one scan at the counter.
+
+I designed and built the plugin: the player app, the ten 3D pumpkins, staff redemption, and the WordPress admin.
+
+**Released:** A WordPress plugin for QR scavenger hunts: a phone-first player app with ten collectible 3D pumpkins, single-use shop offers, one-scan staff redemption, and campaign admin.
+
 ### [Eret](https://www.filipiversen.com/projects/eret)
 
 Reviewing and approving AI-proposed estimate changes.

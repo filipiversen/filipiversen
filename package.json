@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "check:build": "node scripts/check-build.mjs",
     "content:generate": "node scripts/generate-public-content.mjs",
-    "test:content": "node --test scripts/mdx-to-markdown.test.mjs"
+    "test:content": "node --test scripts/mdx-to-markdown.test.mjs",
+    "test:demo": "node --test scripts/pumpkin-hunt-demo.test.mjs"
   },
   "dependencies": {
     "@fontsource/geist-mono": "^5.2.7",

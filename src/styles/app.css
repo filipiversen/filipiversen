@@ -666,6 +666,36 @@ html[data-theme="dark"] .prose img {
 .prose .evidence-example p + h3 { margin-top: 1.5rem; }
 .prose .evidence-example p + p { margin-top: 0.75rem; }
 @media (min-width: 720px) { .prose figure.evidence-example { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+
+/* Pumpkin Hunt case: the plugin's player app in two phone frames (islands/PumpkinHuntDemo). */
+.hunt-demo { display: grid; justify-items: center; gap: 1.25rem; }
+.hunt-demo-phones { display: grid; grid-template-columns: minmax(0, 395px); justify-content: center; gap: 1.5rem 3rem; width: 100%; }
+.hunt-demo-phones > section { display: grid; gap: 0.75rem; }
+.hunt-demo .hunt-demo-label { font: 0.6875rem var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; text-align: center; color: var(--color-fg-muted); }
+/* Concentric: 48px shell, 10px bezel, 38px screen. The bezel stays dark in both themes, like a phone. */
+.hunt-phone { height: clamp(600px, calc(100svh - 11rem), 780px); padding: 10px; border-radius: 48px; background: oklch(22% 0.005 270); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 24px 48px -24px rgba(0, 0, 0, 0.4); }
+.hunt-phone iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 38px; background: #fbf4e8; }
+.hunt-demo-switch { display: flex; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--color-line); border-radius: 12px; }
+.hunt-demo-switch button { min-height: 2.75rem; padding-inline: 1rem; border-radius: 8px; font-size: 0.875rem; color: var(--color-fg-muted); transition: background-color 150ms ease, color 150ms ease; }
+.hunt-demo-switch button[aria-pressed="true"] { background: var(--color-bg-hover); color: var(--color-fg); }
+.hunt-demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; width: min(100%, 838px); }
+.hunt-demo-bar > p { flex: 1 1 18rem; min-height: 2.9rem; font-size: 0.875rem; line-height: 1.45; color: var(--color-fg-muted); }
+.hunt-demo-fallback { height: 780px; }
+@media (max-width: 480px) {
+  /* Small screens: a thinner bezel and a little of the page margin, so the app keeps a phone's width. */
+  .hunt-demo-phones { width: calc(100% + 1.5rem); margin-inline: -0.75rem; }
+  .hunt-phone { padding: 6px; border-radius: 40px; }
+  .hunt-phone iframe { border-radius: 34px; }
+}
+@media (max-width: 919.98px) {
+  /* One phone at a time, picked with the switch. */
+  .hunt-demo-phones:not([data-phone="hunter"]) > [data-for="hunter"],
+  .hunt-demo-phones:not([data-phone="staff"]) > [data-for="staff"] { display: none; }
+}
+@media (min-width: 920px) {
+  .hunt-demo-switch { display: none; }
+  .hunt-demo-phones { grid-template-columns: repeat(2, minmax(0, 395px)); }
+}
 :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--color-fg); outline-offset: 4px; }
 #main:focus { outline: none; }
 .skip-link { position: fixed; top: 0.5rem; left: 0.5rem; z-index: 200; padding: 0.75rem 1rem; background: var(--color-bg); border: 1px solid var(--color-fg); transform: translateY(-200%); }

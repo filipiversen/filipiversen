@@ -1,0 +1,130 @@
+<!doctype html>
+<!--
+  One phone of the Pumpkin Hunt demo in the case study (/projects/pumpkin-hunt). app/ is the plugin's production
+  player bundle, unchanged; this page stands in for WordPress: it supplies the boot data the plugin would inline,
+  answers the bundle's API calls from the case study's in-memory hunt (src/lib/pumpkin-hunt-demo.ts), and replaces
+  the camera. `?c=3` is checkpoint 3's QR link, `?staff` the counter page, `?staff&r=CODE` a pass scanned on the way in.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Pumpkin Hunt demo</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="app/app-BjenS0CF.css">
+<style>
+/* The default theme's tokens, as the plugin's Color::tokens() derives them from its four brand colors. */
+#fch-app{--fch-primary:#C8551A;--fch-primary-rgb:200 85 26;--fch-primary-ink:#C45319;--fch-primary-ink-rgb:196 83 25;--fch-on-primary:#FFFFFF;--fch-on-primary-rgb:255 255 255;--fch-primary-text:#B84E18;--fch-primary-text-rgb:184 78 24;--fch-accent:#4A1F3D;--fch-accent-rgb:74 31 61;--fch-accent-ink:#4A1F3D;--fch-accent-ink-rgb:74 31 61;--fch-on-accent:#FFFFFF;--fch-on-accent-rgb:255 255 255;--fch-bg:#FBF4E8;--fch-bg-rgb:251 244 232;--fch-fg:#1E1410;--fch-fg-rgb:30 20 16;--fch-card:#FEFBF7;--fch-card-rgb:254 251 247;--fch-subtle:#EEE7DB;--fch-subtle-rgb:238 231 219;--fch-border:#D8D0C5;--fch-border-rgb:216 208 197;--fch-muted:#726962;--fch-muted-rgb:114 105 98;--fch-success:#1F7A45;--fch-success-rgb:31 122 69;--fch-danger:#B42318;--fch-danger-rgb:180 35 24;--fch-heading-font:"Fraunces", Georgia, serif;--fch-body-font:"Inter", system-ui, sans-serif}
+body{margin:0;background:#FBF4E8}
+/* A phone has no scrollbar gutter; the frame shouldn't either. */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+</style>
+</head>
+<body>
+<div id="fch-app"></div>
+<script>
+(() => {
+  const demo = window.parent !== window && window.parent.__pumpkinHuntDemo;
+  // Opened on its own there is no hunt to talk to: the demo lives in the case study.
+  if (!demo) return location.replace("/projects/pumpkin-hunt");
+
+  window.FCH = JSON.parse(JSON.stringify(demo.boot(location.search)));
+
+  // The plugin's REST API, answered by the case study's in-memory hunt after a network's worth of delay.
+  const realFetch = window.fetch;
+  window.fetch = async (input, init = {}) => {
+    const path = new URL(input instanceof Request ? input.url : input, location.href).pathname.split("/work/pumpkin-hunt/api/")[1];
+    if (path == null) return realFetch(input, init);
+    await new Promise((done) => setTimeout(done, 250));
+    const { status, json } = demo.request(init.method || "GET", path, init.body ? JSON.parse(init.body) : {});
+    return new Response(JSON.stringify(json), { status, headers: { "Content-Type": "application/json" } });
+  };
+
+  // The app gives its screens real URLs and history entries. In a frame those would land in the case study's back
+  // button, so every screen stays on this URL; with `pushed` off the app's own back buttons use their fallbacks.
+  const replace = history.replaceState.bind(history);
+  history.pushState = (state) => replace({ ...state, pushed: false }, "");
+  history.replaceState = (state) => replace(state, "");
+
+  // Focusing a field from script (the PIN boxes do, on load) would scroll the case study to this frame and take the
+  // keyboard. Wait until the visitor has touched this phone.
+  let touched = false;
+  for (const type of ["pointerdown", "keydown"]) addEventListener(type, () => (touched = true), { capture: true, once: true });
+  const focus = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (options) {
+    if (touched) focus.call(this, { ...options, preventScroll: true });
+  };
+
+  // An open pass keeps a phone's screen awake at the counter. Not a visitor's, while they read on.
+  Object.defineProperty(navigator, "wakeLock", { value: undefined });
+
+  // No camera here either. The scanner gets a drawn viewfinder instead, and on the hunter's phone "Scan another"
+  // then opens the next pumpkin's link, as pointing the camera at its code would.
+  const camera = () => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 640, height: 480 });
+    const ctx = canvas.getContext("2d");
+    const hunter = window.FCH.route !== "staff";
+    const stream = canvas.captureStream(15);
+    const started = performance.now();
+    const timer = setInterval(() => {
+      // the scanner was closed, which stops its camera: no scan
+      if (stream.getVideoTracks()[0].readyState === "ended") return clearInterval(timer);
+      const t = (performance.now() - started) / 1000;
+      const sway = Math.sin(t * 2.1) * 6;
+      const glow = ctx.createRadialGradient(320 + sway * 3, 200, 40, 320, 240, 420);
+      glow.addColorStop(0, "#6f5a43");
+      glow.addColorStop(1, "#1d1712");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, 640, 480);
+      if (!hunter) return; // the counter's camera is waiting for a phone to be held up
+      if (t > 1.9) {
+        clearInterval(timer);
+        return location.replace(`?c=${demo.next()}`);
+      }
+      // a printed code coming into view: a white tag, three finder squares and noise that decodes to nothing
+      const size = 150 + 70 * Math.min(1, t / 1.1);
+      const x = 320 - size / 2 + sway;
+      const y = 240 - size / 2 + Math.cos(t * 1.7) * 5;
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(x - 14, y - 14, size + 28, size + 28);
+      const cell = size / 21;
+      ctx.fillStyle = "#111";
+      for (let r = 0; r < 21; r++) {
+        for (let c = 0; c < 21; c++) {
+          const finder = (r < 7 && c < 7) || (r < 7 && c > 13) || (r > 13 && c < 7);
+          const fr = r > 13 ? r - 14 : r;
+          const fc = c > 13 ? c - 14 : c;
+          const on = finder ? fr % 6 === 0 || fc % 6 === 0 || (fr > 1 && fr < 5 && fc > 1 && fc < 5) : (r * 7 + c * 13 + r * c) % 3 === 0;
+          if (on) ctx.fillRect(x + c * cell, y + r * cell, cell + 0.5, cell + 0.5);
+        }
+      }
+    }, 66);
+    return stream;
+  };
+  if (!navigator.mediaDevices) Object.defineProperty(navigator, "mediaDevices", { value: {} });
+  navigator.mediaDevices.getUserMedia = async () => camera();
+
+  // Nobody should have to type a phone number into a demo: the sign-up form arrives with a sample one and the rules
+  // box ticked (through the DOM, so the app's own formatting and validation still run).
+  if (window.FCH.route !== "staff" && !window.FCH.me) {
+    let tries = 0;
+    const fill = setInterval(() => {
+      const tel = document.querySelector('#fch-app input[type="tel"]');
+      if (!tel && ++tries < 50) return;
+      clearInterval(fill);
+      if (!tel) return;
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(tel, "3145550142");
+      tel.dispatchEvent(new Event("input", { bubbles: true }));
+      document.querySelector('#fch-app [role="checkbox"]')?.click();
+    }, 100);
+  }
+
+  document.body.append(Object.assign(document.createElement("script"), { type: "module", src: "app/app-DQ-kvt1J.js" }));
+})();
+</script>
+</body>
+</html>

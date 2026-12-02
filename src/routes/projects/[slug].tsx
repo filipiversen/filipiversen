@@ -12,6 +12,15 @@ import { getProject, projects } from "~/content/projects";
 const TitleReveal = clientOnly(
   () => import("~/components/islands/TitleReveal"),
 );
+const PumpkinHuntDemo = clientOnly(
+  () => import("~/components/islands/PumpkinHuntDemo"),
+);
+
+const components = {
+  ...mdxComponents,
+  // The fallback holds the phones' place until the island loads.
+  PumpkinHuntDemo: () => <PumpkinHuntDemo fallback={<div class="hunt-demo-fallback" />} />,
+};
 
 export default function ProjectPage() {
   const params = useParams<{ slug: string }>();
@@ -129,7 +138,7 @@ export default function ProjectPage() {
             </header>
 
             <div data-hero-step="4" class="prose prose--wide">
-              <MDXProvider components={mdxComponents}>
+              <MDXProvider components={components}>
                 {(() => {
                   const C = p.Component;
                   return <C />;

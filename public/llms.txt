@@ -18,6 +18,8 @@ Case studies distinguish personal contributions, collaborators, released work, a
 
 - [Insurance Policy Platform](https://www.filipiversen.com/projects/insurance-policy-platform.md): Keeping quotes and policy records consistent across customer and staff workflows.
 
+- [Pumpkin Hunt](https://www.filipiversen.com/projects/pumpkin-hunt.md): Turning each QR find into a collectible 3D pumpkin, and redemption into one scan at the counter.
+
 - [Eret](https://www.filipiversen.com/projects/eret.md): Reviewing and approving AI-proposed estimate changes.
 
 - [AI Knowledge Platform](https://www.filipiversen.com/projects/ai-knowledge-platform.md): Connecting answers to evidence and editorial control.
