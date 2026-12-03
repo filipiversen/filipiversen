@@ -68,9 +68,9 @@ I owned product design and frontend engineering, working with a backend partner.
 
 Turning each QR find into a collectible 3D pumpkin, and redemption into one scan at the counter.
 
-I designed and built the plugin: the player app, the ten 3D pumpkins, staff redemption, and the WordPress admin.
+I designed and built it end to end: the player app, the ten 3D pumpkins and the soft-body engine behind them, staff redemption, and the campaign admin.
 
-**Released:** A WordPress plugin for QR scavenger hunts: a phone-first player app with ten collectible 3D pumpkins, single-use shop offers, one-scan staff redemption, and campaign admin.
+**Released:** A QR scavenger hunt that runs in the browser: a phone-first React app with ten collectible 3D pumpkins drawn with WebGPU, single-use shop offers, one-scan staff redemption, and campaign admin.
 
 ### [Eret](https://www.filipiversen.com/projects/eret)
 

@@ -1,7 +1,7 @@
-// The hunt's server, in memory: enough of the plugin's fch/v1 API for its real player bundle to run in the case
+// The hunt's server, in memory: enough of the web app's fch/v1 API for its real player bundle to run in the case
 // study. Both phones (iframes on /work/pumpkin-hunt/demo.html) talk to the one instance their page owns.
 
-const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // the plugin's: no 0/O or 1/I lookalikes
+const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // the web app's: no 0/O or 1/I lookalikes
 /** The hunt this is modelled on needed 5 of 10; three gets a visitor to the finish sooner. */
 export const THRESHOLD = 3;
 // Checkpoint n is pal n. Found in this order, the first three look nothing alike: Pip, Sir Gourdington, Midnight.

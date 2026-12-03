@@ -4,16 +4,18 @@ description: A QR scavenger hunt where every pumpkin found is a 3D character to 
 date: 2026-10-16
 role: Product Design · Engineering
 status: client project
-outcome: "A WordPress plugin for QR scavenger hunts: a phone-first player app with ten collectible 3D pumpkins, single-use shop offers, one-scan staff redemption, and campaign admin."
+outcome: "A QR scavenger hunt that runs in the browser: a phone-first React app with ten collectible 3D pumpkins drawn with WebGPU, single-use shop offers, one-scan staff redemption, and campaign admin."
 focus: "Turning each QR find into a collectible 3D pumpkin, and redemption into one scan at the counter."
-contribution: "I designed and built the plugin: the player app, the ten 3D pumpkins, staff redemption, and the WordPress admin."
-evidence: "The demo runs the production player app from the plugin against a simulated hunt with sample shops and a sample phone number. Participation and redemption figures are not published."
+contribution: "I designed and built it end to end: the player app, the ten 3D pumpkins and the soft-body engine behind them, staff redemption, and the campaign admin."
+evidence: "The demo runs the production player app against a simulated hunt with sample shops and a sample phone number. The video is rendered from the same app, and the portraits from its 3D models. Participation and redemption figures are not published."
 reviewed: "2026-12-02"
 sections:
   - label: Try it
     id: try-it
   - label: The pumpkins
     id: a-pumpkin-worth-keeping
+  - label: The tech
+    id: the-tech-behind-it
   - label: Redemption
     id: one-scan-at-the-counter
   - label: Fair play
@@ -27,11 +29,12 @@ the venue. Visitors would scan them with their own phones, with no app to
 install and no account to create, and anyone who found enough of them would
 get offers from the shops and an entry in a prize drawing.
 
-I designed and built it as a WordPress plugin over three weeks in the fall of
-2026: the page players use, the screen shop staff redeem on, and the admin
-where the hunt is set up and its codes are printed. The campaign, checkpoints,
-wording, rules, and colors are all data, so the same plugin can run another
-hunt.
+I designed and built it over three weeks in the fall of 2026: the page players
+use, the screen shop staff redeem on, and the admin where the hunt is set up
+and its codes are printed. The player app is React and TypeScript, and the
+pumpkins run on a small soft-body engine drawn with WebGPU. The campaign,
+checkpoints, wording, rules, and colors are all data, so the same code can run
+another hunt.
 
 The part I cared most about is what happens after a scan. Each code opens a
 different pumpkin: a soft 3D character with a name and a personality, and it
@@ -46,7 +49,7 @@ counter. The line above the phones says what to do next.
 
 <Figure>
   <PumpkinHuntDemo />
-  <figcaption>The plugin's production player app in two frames, running against a simulated hunt in your browser. The shops, phone number, and codes are samples, the camera is simulated, and nothing you enter leaves the page. The demo unlocks the offers after three finds, with the fair-play rules turned off.</figcaption>
+  <figcaption>The production player app in two frames, running against a simulated hunt in your browser. The shops, phone number, and codes are samples, the camera is simulated, and nothing you enter leaves the page. The demo unlocks the offers after three finds, with the fair-play rules turned off.</figcaption>
 </Figure>
 
 ## A pumpkin worth keeping
@@ -55,28 +58,95 @@ The first version recorded a find by filling in a tile in a grid. It did the
 job, but a find gave nothing back, and I wanted people to have a reason to go
 looking for the next code.
 
-So each code became a character. There are ten of them, the Patch Pals, from
-Pip and Clementine to Sir Gourdington and Midnight. A new find arrives
-wrapped. Tap it and the pumpkin drops in, with its name, a short story, and a
-few stats: how squishy it is, what it weighs, and what it's like. The
-collection sits below. Pumpkins you haven't found stay as question-mark
-silhouettes, so the grid never gives one away.
+So each code became a character. There are ten of them, the Patch Pals. Each
+has a name, a short story, and a few stats: how squishy it is, what it weighs,
+and what it's like.
 
-You can squeeze a pal, stretch it, lift it by the stem, and toss it around.
-Each one is a soft body simulated on the phone and drawn with WebGPU.
+<Figure>
+  <picture>
+    <source media="(max-width: 640px)" srcset="/work/pumpkin-hunt/patch-pals-mobile-600.webp 600w, /work/pumpkin-hunt/patch-pals-mobile-1200.webp 1200w" sizes="calc(100vw - 3rem)" width={1200} height={4851} />
+    <img src="/work/pumpkin-hunt/patch-pals-3200.webp" srcset="/work/pumpkin-hunt/patch-pals-800.webp 800w, /work/pumpkin-hunt/patch-pals-1600.webp 1600w, /work/pumpkin-hunt/patch-pals-3200.webp 3200w" sizes="(min-width: 1164px) 1100px, calc(100vw - 3rem)" width={3200} height={1970} loading="lazy" alt="Ten 3D pumpkin characters in a grid, each with its number, name, personality, and one-line story: Pip, easygoing. Clementine, sunny. Munchkin, mischievous. Marigold, hopeless romantic. Sir Gourdington, distinguished. Mister Whiskers, old-fashioned. Knuckles, grumpy and secretly sweet. Bluebell, shy. Boo, sleepy. Midnight, mysterious." />
+  </picture>
+  <figcaption>The ten Patch Pals, from Pip to Midnight. These are the portraits the app shows in the collection, each rendered from that pumpkin's 3D model.</figcaption>
+</Figure>
+
+A personality had to show before anyone read a word. Sir Gourdington is a pear
+gourd with a monocle and a waxed mustache. Knuckles is lumpy and scowling.
+Bluebell is small, round, and blushing. Midnight is tall and black, with eyes
+that glow. They feel different in the hand too: Munchkin is the softest of the
+ten, and Knuckles the firmest.
+
+A new find arrives wrapped. Tap it and the pumpkin drops in. The collection
+sits below it. Pumpkins you haven't found stay as question-mark silhouettes,
+so the grid never gives one away.
+
+<figure class="prose-film-portrait">
+  <video controls playsinline preload="metadata" width="1152" height="1536" poster="/work/pumpkin-hunt/tablet-poster.webp" aria-label="Playing with a pumpkin, scanning the next code, and opening the new find" aria-describedby="tablet-caption">
+    <source src="/work/pumpkin-hunt/tablet.mp4" type="video/mp4" />
+    <track kind="captions" src="/work/pumpkin-hunt/tablet.vtt" srclang="en" label="English descriptions" />
+    <a href="/work/pumpkin-hunt/tablet.mp4">Watch a pumpkin being played with and the next one scanned</a>.
+  </video>
+  <figcaption id="tablet-caption">The player app at tablet size: playing with Pip, scanning the next code, and opening Sir Gourdington. Rendered from the production app with a simulated camera. 16 seconds, no audio.</figcaption>
+  <details>
+    <summary>Read what happens</summary>
+    <p>A cursor lifts Pip, an orange pumpkin, by the stem, swings it from side to side, sets it down, and tosses it into the air. At 6 seconds it presses Scan another and the camera finds the next QR code. At 8 seconds a wrapped pumpkin appears under the words “You found a pumpkin!” At 10 seconds it is opened and Sir Gourdington, a green and yellow pear gourd with a monocle, drops in with confetti. The collection now shows 2 of 3 found. The cursor lifts him by the neck and swings him before leaving.</p>
+  </details>
+</figure>
+
+You can squeeze a pal, stretch it, lift it by the stem, and toss it around. A
+few controls sit under it. Photo saves a square picture of that moment through
+the phone's share sheet. Slow mo slows the physics down. On a phone, Shake
+rolls the pal toward whichever side you tilt the device.
+
+## The tech behind it
+
+Nothing is installed, so all of this runs in the phone's browser.
+
+The player app is React and TypeScript, built with Vite and styled with
+Tailwind on top of Radix primitives. It loads in pieces. The camera scanner,
+the staff screens, the reward pass, and the 3D engine each arrive only when
+they are needed. A player's path through the hunt is about 118 kB gzipped, and
+a pumpkin's page adds about 26 kB, fetched while the find is being recorded.
+
+Scanning happens in the page too. The camera feed is decoded in JavaScript with
+ZXing, so a player can go from one pumpkin straight to the next without leaving
+the app. Every code is also a plain link, so the phone's own camera works for
+the first scan.
+
+The pumpkins run on an engine written for this project: about 1,600 lines of
+plain JavaScript, with no 3D or physics library underneath.
+
+Each pumpkin is a soft body. Its skin is attached to a coarse lattice of
+tetrahedra, and the solver treats each one as a stable Neo-Hookean solid, a
+model that keeps volume nearly constant. Press a pumpkin down on one side and
+it bulges on the other. The physics runs at a fixed 240 steps a second,
+whatever the screen's frame rate, and a pal's firmness is a single number in
+that model. The stem is kept nearly rigid, which is what makes lifting a
+pumpkin by it work. A finger or cursor acts as a damped spring, so a grab pulls
+on the pumpkin without snapping it into place.
+
+Drawing is WebGPU, with shaders written in WGSL. The faces are not textures.
+Eyes, mouths, mustaches, and the monocle are drawn in the shader as
+mathematical shapes on the pumpkin's undeformed surface, so a face stretches
+with the skin and stays sharp at any size. It also makes a face easy to
+animate. The pals blink, and their eyes follow the cursor. Bluebell, the shy
+one, looks away instead, and Boo, the sleepy one, opens its eyes when lifted.
+The shadow underneath comes from a top-down height map of the body, so it
+follows every squish.
+
 Everything about a pal is data: the shape of its body and stem, its skin and
-face, and how firm it is. I designed them in a single-file playground first,
-then moved the same engine into the plugin. Phones run a lighter preset, with
-fewer physics steps, a lighter mesh, and fewer pixels.
+face, and how firm it is. All ten come from one recipe with different numbers.
+I designed them in a single-file playground first, then moved the same engine
+into the app.
 
-A few controls sit under the pal. Photo saves a square picture of that moment
-through the phone's share sheet. Slow mo slows the physics down. On a phone,
-Shake rolls the pal toward whichever side you tilt the device.
+Phones run a lighter preset, with fewer physics steps, a coarser lattice, a
+lighter mesh, and fewer pixels. A pumpkin that has sat still for a moment goes
+to sleep and stops simulating until it is touched. Not every browser has
+WebGPU. Where it's missing, the pal appears as its portrait and squishes when
+tapped.
 
-Not every browser has WebGPU. Where it's missing, the pal appears as its
-portrait, a render of the same 3D model, and squishes when tapped. The 3D
-engine also has to stay out of the way of the scan. A pal page adds about
-26 kB gzipped, fetched while the find is being recorded.
+Behind the app is a small REST API that records finds, issues the offer codes,
+and redeems them. The hunt's rules are enforced there, not in the page.
 
 ## One scan at the counter
 
@@ -125,8 +195,8 @@ appear. Revealing them lasts 30 minutes and is logged.
 ## Testing the whole hunt
 
 Every hunt page is personal, so none of them can come from a page cache. The
-plugin marks its pages as uncacheable, and I tested that with a caching plugin
-active: two players on the same URL each see only their own progress.
+hunt marks its pages as uncacheable, and I tested that with a page cache in
+front of it: two players on the same URL each see only their own progress.
 
 One bug only appeared once the app was split into chunks. A version query on
 the entry script gave it a different URL from the one its lazy chunks
@@ -138,14 +208,14 @@ forgotten. The default orange is 4.4:1 against white text, just under the
 4.5:1 minimum. Buttons use the brand color nudged only as far as it takes to
 pass.
 
-The checks run in CI: PHP unit tests for the hunt's rules, end-to-end tests in
-WebKit and Chromium with iPhone 13 and Pixel 5 profiles, and a budget of
-120 kB gzipped for the player's path. One end-to-end test decodes a printed QR
+The checks run in CI: unit tests for the hunt's rules, Playwright end-to-end
+tests in WebKit and Chromium with iPhone 13 and Pixel 5 profiles, and a budget
+of 120 kB gzipped for the player's path. One end-to-end test decodes a printed QR
 code back to its link. A security review added more: every write refuses
 cross-site requests, failed PINs are capped per address and across the site,
 and the daily reward cap is enforced under a lock.
 
-I built the plugin with AI coding agents, working from a written build spec.
+I built it with AI coding agents, working from a written build spec.
 The README lists each place the result departs from that spec, and why.
 
 I don't have participation or redemption numbers to publish. What I can show

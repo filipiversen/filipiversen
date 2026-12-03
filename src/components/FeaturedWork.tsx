@@ -19,9 +19,14 @@ export default function FeaturedWork(props: { projects: Project[] }) {
                 <div><dt>My contribution</dt><dd>{project.contribution}</dd></div>
                 <div><dt>Released</dt><dd>{project.outcome}</dd></div>
               </dl>
-              <Show when={project.slug === "lenders-cooperative" || project.slug === "survey-loop" || project.slug === "insurance-policy-platform"}>
+              <Show when={project.slug === "lenders-cooperative" || project.slug === "survey-loop" || project.slug === "insurance-policy-platform" || project.slug === "pumpkin-hunt"}>
                 <a href={project.href} aria-label={`Explore ${project.title}`} class="project-preview-link">
-                  {project.slug === "lenders-cooperative" ? (
+                  {project.slug === "pumpkin-hunt" ? (
+                    <div class="product-preview">
+                      <img class="preview-art" src="/work/pumpkin-hunt/pip.webp" width="512" height="512" loading="lazy" decoding="async" alt="Pip, an orange 3D pumpkin with round eyes and a small smile." />
+                      <span class="preview-label">Pip · one of ten 3D pumpkins</span>
+                    </div>
+                  ) : project.slug === "lenders-cooperative" ? (
                     <div class="product-preview">
                       <img src="/work/lenders-cooperative/peak-overview-1600.webp" srcset="/work/lenders-cooperative/peak-overview-800.webp 800w, /work/lenders-cooperative/peak-overview-1600.webp 1600w" sizes="(min-width: 672px) 608px, calc(100vw - 3rem)" width="1600" height="1000" loading="lazy" decoding="async" alt="Peak's shared Figma components for Lenders Cooperative and Allocore." />
                       <span class="preview-label">Peak · Figma components, states & themes</span>

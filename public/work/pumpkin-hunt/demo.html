@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
-  One phone of the Pumpkin Hunt demo in the case study (/projects/pumpkin-hunt). app/ is the plugin's production
-  player bundle, unchanged; this page stands in for WordPress: it supplies the boot data the plugin would inline,
+  One phone of the Pumpkin Hunt demo in the case study (/projects/pumpkin-hunt). app/ is the web app's production
+  player bundle, unchanged; this page stands in for its server: it supplies the boot data the server would inline,
   answers the bundle's API calls from the case study's in-memory hunt (src/lib/pumpkin-hunt-demo.ts), and replaces
   the camera. `?c=3` is checkpoint 3's QR link, `?staff` the counter page, `?staff&r=CODE` a pass scanned on the way in.
 -->
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=Inter:wght@400..700&display=swap">
 <link rel="stylesheet" href="app/app-BjenS0CF.css">
 <style>
-/* The default theme's tokens, as the plugin's Color::tokens() derives them from its four brand colors. */
+/* The default theme's tokens, as the web app's server derives them from its four brand colors. */
 #fch-app{--fch-primary:#C8551A;--fch-primary-rgb:200 85 26;--fch-primary-ink:#C45319;--fch-primary-ink-rgb:196 83 25;--fch-on-primary:#FFFFFF;--fch-on-primary-rgb:255 255 255;--fch-primary-text:#B84E18;--fch-primary-text-rgb:184 78 24;--fch-accent:#4A1F3D;--fch-accent-rgb:74 31 61;--fch-accent-ink:#4A1F3D;--fch-accent-ink-rgb:74 31 61;--fch-on-accent:#FFFFFF;--fch-on-accent-rgb:255 255 255;--fch-bg:#FBF4E8;--fch-bg-rgb:251 244 232;--fch-fg:#1E1410;--fch-fg-rgb:30 20 16;--fch-card:#FEFBF7;--fch-card-rgb:254 251 247;--fch-subtle:#EEE7DB;--fch-subtle-rgb:238 231 219;--fch-border:#D8D0C5;--fch-border-rgb:216 208 197;--fch-muted:#726962;--fch-muted-rgb:114 105 98;--fch-success:#1F7A45;--fch-success-rgb:31 122 69;--fch-danger:#B42318;--fch-danger-rgb:180 35 24;--fch-heading-font:"Fraunces", Georgia, serif;--fch-body-font:"Inter", system-ui, sans-serif}
 body{margin:0;background:#FBF4E8}
 /* A phone has no scrollbar gutter; the frame shouldn't either. */
@@ -34,7 +34,7 @@ html::-webkit-scrollbar{display:none}
 
   window.FCH = JSON.parse(JSON.stringify(demo.boot(location.search)));
 
-  // The plugin's REST API, answered by the case study's in-memory hunt after a network's worth of delay.
+  // The web app's REST API, answered by the case study's in-memory hunt after a network's worth of delay.
   const realFetch = window.fetch;
   window.fetch = async (input, init = {}) => {
     const path = new URL(input instanceof Request ? input.url : input, location.href).pathname.split("/work/pumpkin-hunt/api/")[1];

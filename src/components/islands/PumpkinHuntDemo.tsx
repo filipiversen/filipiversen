@@ -17,7 +17,7 @@ const BUTTON =
 
 /**
  * The hunt's real player app in two phone frames: a hunter's phone and the one on a shop counter. Each frame is
- * public/work/pumpkin-hunt/demo.html running the plugin's production bundle; this component owns the in-memory hunt
+ * public/work/pumpkin-hunt/demo.html running the web app's production bundle; this component owns the in-memory hunt
  * both of them talk to, so a pass redeemed on one phone turns up as redeemed on the other.
  */
 export default function PumpkinHuntDemo() {
