@@ -10,6 +10,12 @@ export type PostFrontmatter = {
   draft?: boolean;
   /** Keep prose narrow while giving interactive figures the case-study canvas. */
   wide?: boolean;
+  thumbnail?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 };
 
 export type PostMeta = PostFrontmatter & {
