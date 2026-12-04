@@ -116,6 +116,8 @@ Work through the details in tokens, components, and frontend behavior, alongside
 
 ## Selected writing
 
+- [Keep the First Record in View](https://www.filipiversen.com/writing/keep-the-first-record-in-view): Pinnable table previews for comparing records without losing your place, with a live example of the interaction.
+
 - [AI Belongs in the UI](https://www.filipiversen.com/writing/ai-belongs-in-the-ui): What misleading survey reports taught me about context, evidence, and where AI belongs in a product.
 
 - [Build Table Components Like Lego](https://www.filipiversen.com/writing/build-table-components-like-lego): What Survey Loop's table component teaches about composing data UI from small pieces instead of one giant grid abstraction.

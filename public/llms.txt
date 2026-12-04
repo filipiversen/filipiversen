@@ -28,6 +28,8 @@ Case studies distinguish personal contributions, collaborators, released work, a
 
 ## Selected writing
 
+- [Keep the First Record in View](https://www.filipiversen.com/writing/keep-the-first-record-in-view.md): Pinnable table previews for comparing records without losing your place, with a live example of the interaction.
+
 - [AI Belongs in the UI](https://www.filipiversen.com/writing/ai-belongs-in-the-ui.md): What misleading survey reports taught me about context, evidence, and where AI belongs in a product.
 
 - [Build Table Components Like Lego](https://www.filipiversen.com/writing/build-table-components-like-lego.md): What Survey Loop's table component teaches about composing data UI from small pieces instead of one giant grid abstraction.
@@ -37,8 +39,6 @@ Case studies distinguish personal contributions, collaborators, released work, a
 - [Write AI Skills for Your Design System](https://www.filipiversen.com/writing/write-ai-skills-for-your-design-system.md): Why design systems need AI-facing instructions, not just human documentation and component code.
 
 ## Optional
-
-- [Keep the First Record in View](https://www.filipiversen.com/writing/keep-the-first-record-in-view.md): Pinnable table previews for comparing records without losing your place, with a live example of the interaction.
 
 - [Your Attention Does Not Parallelize](https://www.filipiversen.com/writing/your-attention-does-not-parallelize.md): Running more agents only helps when you have time to review what they produce.
 
