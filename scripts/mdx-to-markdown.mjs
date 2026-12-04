@@ -58,6 +58,8 @@ export function mdxToMarkdown(source, canonical) {
           return [{ type: node.name === "strong" ? "strong" : "emphasis", children: phrasing(children) }];
         case "a": return [{ type: "link", url: absolute(attr("href")), children: phrasing(children) }];
         case "img": return [{ type: "image", url: absolute(attr("src")), alt: attr("alt") ?? "" }];
+        case "iframe":
+          return [{ type: "paragraph", children: [{ type: "link", url: absolute(attr("src")), children: [text(attr("title") ?? "Open the interactive example")] }] }];
         case "source":
           // Responsive image alternatives are already represented by the <img>.
           return attr("src") ? [{ type: "paragraph", children: [{ type: "link", url: absolute(attr("src")), children: [text("Watch the video")] }] }] : [];

@@ -8,6 +8,8 @@ export type PostFrontmatter = {
   /** Optional position in the homepage's selected writing. */
   featured?: number;
   draft?: boolean;
+  /** Keep prose narrow while giving interactive figures the case-study canvas. */
+  wide?: boolean;
 };
 
 export type PostMeta = PostFrontmatter & {
@@ -42,7 +44,7 @@ function slugFromPath(path: string): string {
   return file.replace(/\.mdx$/, "");
 }
 
-export const posts: PostMeta[] = Object.entries(metadata)
+const allPosts: PostMeta[] = Object.entries(metadata)
   .map(([path, fm]) => {
     const slug = slugFromPath(path);
     const date = new Date(fm.date);
@@ -54,8 +56,9 @@ export const posts: PostMeta[] = Object.entries(metadata)
       dateLabel: formatter.format(date),
     } satisfies PostMeta;
   })
-  .filter((p) => !p.draft)
   .sort((a, b) => (a.date < b.date ? 1 : -1));
+
+export const posts = allPosts.filter((p) => !p.draft);
 
 export function getPost(slug: string): { Component: Component; meta: PostMeta } | undefined {
   const entry = Object.entries(modules).find(
@@ -63,7 +66,7 @@ export function getPost(slug: string): { Component: Component; meta: PostMeta } 
   );
   if (!entry) return undefined;
   const [, mod] = entry;
-  const meta = posts.find((p) => p.slug === slug);
+  const meta = allPosts.find((p) => p.slug === slug && (!p.draft || import.meta.env.DEV));
   if (!meta) return undefined;
   return { Component: lazy(mod), meta };
 }

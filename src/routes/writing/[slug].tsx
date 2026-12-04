@@ -25,7 +25,7 @@ export default function WritingPost() {
   const post = createMemo(() => getPost(params.slug));
 
   return (
-    <PageShell>
+    <PageShell wide={post()?.meta.wide}>
       <Show
         when={post()}
         keyed
@@ -49,11 +49,15 @@ export default function WritingPost() {
       >
         {(p) => (
           <article>
-            <PageMeta title={`${p.meta.title} — Filip Iversen`} description={p.meta.description ?? "Notes on product design and engineering."} path={p.meta.href} markdown={`${p.meta.href}.md`} article />
+            <PageMeta title={`${p.meta.title} — Filip Iversen`} description={p.meta.description ?? "Notes on product design and engineering."} path={p.meta.href} markdown={p.meta.draft ? undefined : `${p.meta.href}.md`} article />
+            <Show when={p.meta.draft}>
+              <Meta name="robots" content="noindex, nofollow" />
+              <p class="mx-auto mb-6 max-w-[38rem] rounded-lg border border-line bg-bg-soft px-4 py-3 font-mono text-xs text-fg-muted">Local draft · not published</p>
+            </Show>
 
             <div class="reading-progress" aria-hidden="true" />
 
-            <header class="mb-10">
+            <header class="mx-auto mb-10 max-w-[38rem]">
               <nav
                 data-hero-step="1"
                 aria-label="Breadcrumb"
@@ -86,7 +90,9 @@ export default function WritingPost() {
                 class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-fg-faint"
               >
                 <time datetime={p.meta.date}>{p.meta.dateLabel}</time>
-                <a href={`${p.meta.href}.md`} target="_blank" rel="noreferrer" class="inline-flex min-h-11 items-center underline decoration-line underline-offset-4 hover-hover:hover:text-fg">View as Markdown</a>
+                <Show when={!p.meta.draft}>
+                  <a href={`${p.meta.href}.md`} target="_blank" rel="noreferrer" class="inline-flex min-h-11 items-center underline decoration-line underline-offset-4 hover-hover:hover:text-fg">View as Markdown</a>
+                </Show>
                 {p.meta.tag ? (
                   <>
                     <span aria-hidden="true">·</span>
@@ -98,7 +104,7 @@ export default function WritingPost() {
               </div>
             </header>
 
-            <div data-hero-step="4" class="prose">
+            <div data-hero-step="4" class="prose" classList={{ "prose--wide": p.meta.wide }}>
               <MDXProvider components={components}>
                 {(() => {
                   const C = p.Component;
@@ -107,7 +113,9 @@ export default function WritingPost() {
               </MDXProvider>
             </div>
 
-            <a href="/writing" class="mt-10 inline-flex min-h-11 items-center text-sm underline decoration-line underline-offset-4">← All writing</a>
+            <div class="mx-auto max-w-[38rem]">
+              <a href="/writing" class="mt-10 inline-flex min-h-11 items-center text-sm underline decoration-line underline-offset-4">← All writing</a>
+            </div>
             <TitleReveal />
           </article>
         )}
