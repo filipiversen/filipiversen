@@ -89,8 +89,8 @@ understand what happened and what still needs attention.
 _A policy record in the admin workspace. Milestones, requirements, provider status, and the linked customer remain visible as distinct pieces of information. Names, contact details, and identifiers are fictional._
 
 I also designed pinnable table previews so staff can keep one record open while
-comparing it with another. [Try the interactive example in Keep the First Record
-in View](https://www.filipiversen.com/writing/keep-the-first-record-in-view#try-it-yourself).
+comparing it with another. [Try the Pinnable Tooltip Component
+demo](https://www.filipiversen.com/writing/keep-the-first-record-in-view#try-it-yourself).
 
 ## Configuring agencies and brokers
 

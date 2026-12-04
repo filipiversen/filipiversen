@@ -82,7 +82,7 @@ export default function Home() {
 
       <section id="writing" class="mb-12 scroll-mt-8">
         <SectionHeading aside={<a href="/writing" class="inline-flex min-h-11 items-center hover-hover:hover:text-fg">all writing →</a>}>Selected writing</SectionHeading>
-        <WritingList posts={selectedWriting} />
+        <WritingList posts={selectedWriting} showThumbnails />
       </section>
 
       <section id="contact" class="scroll-mt-8">

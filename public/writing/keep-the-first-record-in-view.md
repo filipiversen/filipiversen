@@ -1,12 +1,12 @@
 <!-- Generated from public portfolio content. -->
 
-# Keep the First Record in View
+# Pinnable Tooltip Component
 
 By Filip Iversen
 
 [Canonical page](https://www.filipiversen.com/writing/keep-the-first-record-in-view)
 
-Pinnable table previews for comparing records without losing your place, with a live example of the interaction.
+A reusable tooltip component with pinnable, draggable previews for comparing records. Try the live demo.
 
 Published: 2026-12-04
 

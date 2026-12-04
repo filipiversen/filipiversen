@@ -116,7 +116,7 @@ Work through the details in tokens, components, and frontend behavior, alongside
 
 ## Selected writing
 
-- [Keep the First Record in View](https://www.filipiversen.com/writing/keep-the-first-record-in-view): Pinnable table previews for comparing records without losing your place, with a live example of the interaction.
+- [Pinnable Tooltip Component](https://www.filipiversen.com/writing/keep-the-first-record-in-view): A reusable tooltip component with pinnable, draggable previews for comparing records. Try the live demo.
 
 - [AI Belongs in the UI](https://www.filipiversen.com/writing/ai-belongs-in-the-ui): What misleading survey reports taught me about context, evidence, and where AI belongs in a product.
 
