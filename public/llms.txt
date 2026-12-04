@@ -38,6 +38,8 @@ Case studies distinguish personal contributions, collaborators, released work, a
 
 ## Optional
 
+- [Keep the First Record in View](https://www.filipiversen.com/writing/keep-the-first-record-in-view.md): Pinnable table previews for comparing records without losing your place, with a live example of the interaction.
+
 - [Your Attention Does Not Parallelize](https://www.filipiversen.com/writing/your-attention-does-not-parallelize.md): Running more agents only helps when you have time to review what they produce.
 
 - [Your Prompts Have a Version Number](https://www.filipiversen.com/writing/your-prompts-have-a-version-number.md): Keep prompts in version control and test them again when you change models.

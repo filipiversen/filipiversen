@@ -82,6 +82,17 @@ src/
 3. To embed the live signal demo, just use `<SignalDemo />` — it's mapped in
    `routes/writing/[slug].tsx` via the `MDXProvider`.
 
+Posts with `draft: true` can be reviewed at their usual `/writing/<slug>` URL
+in local development. They show a draft notice and noindex metadata, and stay
+out of the writing index, Markdown exports, and sitemap. Production routes
+return 404 for drafts. Set `wide: true` to give figures the case-study canvas
+while keeping the article text in its reading column.
+
+Self-contained interactive examples can live under `public/demos/` and use a
+titled iframe with a standalone link. Iframes export to Markdown as links.
+Files in `public/` ship independently of an article's draft flag; keep pending
+demo assets local until their article is ready to publish.
+
 ## Deployment
 
 The repo is set up for [Vercel](https://vercel.com). The Nitro Vercel preset

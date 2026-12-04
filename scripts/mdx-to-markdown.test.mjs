@@ -31,6 +31,13 @@ test("fails rather than silently dropping new components or dynamic content", ()
   assert.throws(() => mdxToMarkdown('<img src={privateUrl} />', canonical), /literal src/);
 });
 
+test("exports an embedded example as a titled standalone link", () => {
+  const markdown = mdxToMarkdown('<figure><iframe src="/demos/pinned-previews/index.html" title="Try pinning and comparing table previews" /><figcaption>All records are fictional.</figcaption></figure>', canonical);
+  assert.ok(markdown.includes("[Try pinning and comparing table previews](https://www.filipiversen.com/demos/pinned-previews/index.html)"));
+  assert.ok(markdown.includes("All records are fictional."));
+  assert.throws(() => mdxToMarkdown('<iframe src={demoUrl} />', canonical), /literal src/);
+});
+
 test("generation excludes drafts and private files and removes only stale generated exports", async () => {
   const fixture = await mkdtemp(join(tmpdir(), "portfolio-export-"));
   const repo = fileURLToPath(new URL("../", import.meta.url));
